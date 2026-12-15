@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderController;
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -12,6 +13,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('products', [ProductController::class, 'index'])
     ->name('products.index');
+
+    Route::get('orders', [OrderController::class, 'index'])
+    ->name('orders.index');
 });
 
 require __DIR__.'/settings.php';
