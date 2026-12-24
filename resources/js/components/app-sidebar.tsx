@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Package, ShoppingCart  } from 'lucide-react';
+import { BookOpen, FolderGit2, LayoutGrid, Package, ShoppingCart, Users   } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -16,6 +16,7 @@ import {
 import { dashboard } from '@/routes';
 import { index as products } from '@/routes/products';
 import { index as orders } from '@/routes/orders';
+import { index as customers } from '@/routes/customers';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -33,7 +34,12 @@ const mainNavItems: NavItem[] = [
     title: 'Orders',
     href: orders(),
     icon: ShoppingCart,
-},
+    },
+    {
+    title: 'Customers',
+    href: customers(),
+    icon: Users,
+    },
 ];
 
 export function AppSidebar() {
