@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CategoryController;
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -20,6 +21,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('customers', [CustomerController::class, 'index'])
     ->name('customers.index');
+
+    Route::get('categories', [CategoryController::class, 'index'])
+    ->name('categories.index');
 });
 
 require __DIR__.'/settings.php';
