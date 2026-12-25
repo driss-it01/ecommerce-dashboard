@@ -13,17 +13,36 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
+    // Product Routes
     Route::get('products', [ProductController::class, 'index'])
     ->name('products.index');
 
+    // Order Routes
     Route::get('orders', [OrderController::class, 'index'])
     ->name('orders.index');
 
+    // Customer Routes
     Route::get('customers', [CustomerController::class, 'index'])
     ->name('customers.index');
 
+    //Category Routes
     Route::get('categories', [CategoryController::class, 'index'])
     ->name('categories.index');
+
+    Route::post('categories', [CategoryController::class, 'store'])
+    ->name('categories.store');
+
+    Route::get('categories/create', [CategoryController::class, 'create'])
+    ->name('categories.create');
+
+    Route::get('categories/{category}/edit', [CategoryController::class, 'edit'])
+    ->name('categories.edit');
+
+    Route::put('categories/{category}', [CategoryController::class, 'update'])
+    ->name('categories.update');
+
+    Route::delete('categories/{category}', [CategoryController::class, 'destroy'])
+    ->name('categories.destroy');
 });
 
 require __DIR__.'/settings.php';

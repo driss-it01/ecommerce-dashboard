@@ -1,5 +1,5 @@
-
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { CheckCircle2 } from 'lucide-react';
 
 type Category = {
     id: number;
@@ -31,6 +31,10 @@ type PaginatedCategories = {
 
 type CategoriesProps = {
     categories: PaginatedCategories;
+    flash: {
+        success?: string | null; 
+        error?: string | null;
+    };
 };
 
 const formatDate = (date: string) => {
@@ -42,13 +46,31 @@ const formatDate = (date: string) => {
 };
 
 export default function CategoriesIndex({
-    categories,
+    categories, flash
 }: CategoriesProps) {
+    const handleDelete = (id: number, name: string) => {
+        if (confirm(`Are you sure you want to delete "${name}"?`)) {
+            router.delete(`/categories/${id}`, {
+                preserveScroll: true,
+            });
+        }
+    };
     return (
         <>
             <Head title="Categories" />
 
             <div className="flex flex-col gap-6 p-6">
+                {flash.success && (
+                    <div className="flex items-center gap-3 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-600">
+                        <CheckCircle2 className="h-5 w-5" />
+                        <span>{flash.success}</span>
+                    </div>
+                )}
+                {flash.error && (
+                    <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
+                        {flash.error}
+                    </div>
+                )}
                 {/* Page Header */}
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -61,8 +83,17 @@ export default function CategoriesIndex({
                         </p>
                     </div>
 
-                    <div className="text-sm text-muted-foreground">
-                        Total categories: {categories.total}
+                   <div className="flex items-center gap-3">
+                        <div className="text-sm text-muted-foreground">
+                            Total categories: {categories.total}
+                        </div>
+
+                        <Link
+                            href="/categories/create"
+                            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                        >
+                            + Add Category
+                        </Link>
                     </div>
                 </div>
 
@@ -86,6 +117,9 @@ export default function CategoriesIndex({
                                     </th>
                                     <th className="px-4 py-4 font-medium">
                                         Created
+                                    </th>
+                                    <th className="px-4 py-4 font-medium">
+                                        Actions
                                     </th>
                                 </tr>
                             </thead>
@@ -129,9 +163,25 @@ export default function CategoriesIndex({
                                                         : 'Inactive'}
                                                 </span>
                                             </td>
-
                                             <td className="px-4 py-4 text-muted-foreground">
                                                 {formatDate(category.created_at)}
+                                            </td>
+                                            <td className="px-4 py-4">
+                                                <div className="flex items-center gap-4">
+                                                    <Link
+                                                        href={`/categories/${category.id}/edit`}
+                                                        className="text-sm font-medium text-blue-500 transition-colors hover:text-blue-600 hover:underline"
+                                                    >
+                                                        Edit
+                                                    </Link>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleDelete(category.id, category.name)}
+                                                        className="text-sm font-medium text-red-500 transition-colors hover:text-red-600 hover:underline"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </div>    
                                             </td>
                                         </tr>
                                     ))
@@ -144,7 +194,9 @@ export default function CategoriesIndex({
                                             No categories found.
                                         </td>
                                     </tr>
+                                    
                                 )}
+                                
                             </tbody>
                         </table>
                     </div>
