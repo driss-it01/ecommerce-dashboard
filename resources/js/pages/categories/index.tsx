@@ -1,5 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 , Search } from 'lucide-react';
+import  { useState } from 'react';
 
 type Category = {
     id: number;
@@ -31,6 +32,7 @@ type PaginatedCategories = {
 
 type CategoriesProps = {
     categories: PaginatedCategories;
+    search: string;
     flash: {
         success?: string | null; 
         error?: string | null;
@@ -46,7 +48,7 @@ const formatDate = (date: string) => {
 };
 
 export default function CategoriesIndex({
-    categories, flash
+    categories, flash,search,
 }: CategoriesProps) {
     const handleDelete = (id: number, name: string) => {
         if (confirm(`Are you sure you want to delete "${name}"?`)) {
@@ -55,6 +57,7 @@ export default function CategoriesIndex({
             });
         }
     };
+    const [searchTerm, setSearchTerm] = useState(search ?? '');
     return (
         <>
             <Head title="Categories" />
@@ -82,7 +85,7 @@ export default function CategoriesIndex({
                             Manage and organize your product categories.
                         </p>
                     </div>
-
+ 
                    <div className="flex items-center gap-3">
                         <div className="text-sm text-muted-foreground">
                             Total categories: {categories.total}
@@ -96,6 +99,42 @@ export default function CategoriesIndex({
                         </Link>
                     </div>
                 </div>
+                                                       {/* Search */}
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
+
+                            router.get(
+                                '/categories',
+                                { search: searchTerm },
+                                {
+                                    preserveState: true,
+                                    preserveScroll: true,
+                                    replace: true,
+                                },
+                            );
+                        }}
+                        className="flex max-w-md items-center gap-2"
+                    >
+                        <div className="relative flex-1">
+                            <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+
+                            <input
+                                type="text"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                placeholder="Search categories..."
+                                className="w-full rounded-md border border-sidebar-border bg-background py-2 pr-3 pl-9 text-sm outline-none focus:border-primary"
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+                        >
+                            Search
+                        </button>
+                    </form>
 
                 {/* Categories Table */}
                 <div className="overflow-hidden rounded-xl border border-sidebar-border">

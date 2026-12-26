@@ -11,15 +11,21 @@ use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $search = $request->input('search');
         $categories = Category::query()
             ->withCount('products')
+            ->when($search, function ($query, $search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('slug', 'like', "%{$search}%");
+            })
             ->orderByDesc('created_at')
             ->paginate(20);
 
         return Inertia::render('categories/index', [
             'categories' => $categories,
+            'search' => $search,
         ]);
     }
 
@@ -88,4 +94,6 @@ class CategoryController extends Controller
             ->route('categories.index')
             ->with('success', 'Category deleted successfully!');
     }
+
+    
 }
